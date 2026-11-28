@@ -1,7 +1,7 @@
 ---
 name: senangwebs-loading
 description: Customizable loading screens with spinner, pulse, image, backdrop blur, minimum duration, and fade-out options.
-version: 1.2.5
+version: 1.2.6
 package: senangwebs-loading
 ---
 
@@ -10,17 +10,14 @@ package: senangwebs-loading
 ## Quick Reference
 
 - **Purpose**: Full-page loading overlay that remains visible until page load
-- **Entry**: `index.js`
-- **Source**: `src/js/swl.js`
+- **Entry**: `src/js/swl.js` → `dist/swl.js`, `dist/swl.min.js`; `index.js` (main) re-exports `dist/swl.js`
+- **Global**: `SWL` (UMD name; it exposes no methods, see JavaScript API)
 - **Dependencies**: none
-- **Tests**: `test/swl.test.js`
 - **Scripts**: `npm run build`, `npm run dev`, `npm test`
 
 ## Workflow
 
-Start in `C:\wamp64\www\sw-libraries\senangwebs-loading`. Read `README.md`,
-`package.json`, and touched source files. Match existing patterns and the `swl-`
-CSS prefix. Rebuild `dist/swl.js` and `dist/swl.min.js` after source changes.
+Work from the repository root. Read `README.md`, `package.json`, and the source files you will touch before editing. Match existing patterns and the `swl-` CSS prefix. Rebuild `dist/swl.js` and `dist/swl.min.js` after source changes. The GitHub repository is named `senangwebs_loading` (underscore); the npm package is `senangwebs-loading`.
 
 ## HTML Data Attributes
 
@@ -38,8 +35,7 @@ CSS prefix. Rebuild `dist/swl.js` and `dist/swl.min.js` after source changes.
 
 ## JavaScript API
 
-SWL initializes automatically from `[data-swl]` elements. It does not currently
-expose public `init`, `show`, or `hide` methods.
+SWL initializes automatically from `[data-swl]` elements on DOMContentLoaded and removes the overlay after the window `load` event. It does not currently expose public `init`, `show`, or `hide` methods.
 
 ## Focus Areas
 
@@ -57,11 +53,13 @@ expose public `init`, `show`, or `hide` methods.
 - Keep configurable inline styles, including `data-swl-z-index`, able to override defaults
 - Keep the library dependency-free at runtime
 - Handle the `load` event having fired before initialization
-- Add focused regression tests for behavior changes
+- Add focused regression tests in `test/swl.test.js` for behavior changes
 
 ## Validation
 
 ```bash
-npm test
 npm run build
+npm test        # test/swl.test.js
 ```
+
+Ask the user before running any unit tests, including scripts that run them, unless they have already allowed it in this session.
